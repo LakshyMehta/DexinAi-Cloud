@@ -1,0 +1,28 @@
+{
+  "name": "dexinai-cloud",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build.js",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "setup": "node configure.js",
+    "test": "npm run build && node security.mjs && node dbcheck.mjs && node smoke.mjs",
+    "check": "npm run build && wrangler deploy --dry-run"
+  },
+  "keywords": [],
+  "author": "",
+  "description": "",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "fflate": "^0.8.4",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "wrangler": "^4.172.1"
+  },
+  "type": "module",
+  "private": true
+}
