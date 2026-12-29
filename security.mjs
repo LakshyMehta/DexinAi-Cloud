@@ -26,3 +26,6 @@ assert.equal(calls,0)
 assert.equal(await send(normal),200)
 assert.equal(calls,1)
 console.log('Worker policy checks passed')
+env.AI.run=async(id)=>id.includes('llama')?{}:{choices:[{message:{content:'Fallback summary'}}]}
+assert.equal(await send(normal),200)
+assert.equal(await send({task:'metadata',videoId:'bad'}),400)

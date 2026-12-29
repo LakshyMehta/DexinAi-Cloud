@@ -6,16 +6,22 @@
     "dev": "npm run build && wrangler dev",
     "deploy": "npm run build && wrangler deploy",
     "setup": "node configure.js",
-    "test": "npm run build && node security.mjs && node dbcheck.mjs && node smoke.mjs",
+    "test": "npm run build && node security.mjs && node dbcheck.mjs && node smoke.mjs && node otp-test.mjs",
     "check": "npm run build && wrangler deploy --dry-run"
   },
   "keywords": [],
   "author": "",
   "description": "",
   "dependencies": {
+    "@fontsource/dm-sans": "^6.0.1",
+    "@fontsource/instrument-serif": "^6.0.0",
     "@supabase/supabase-js": "^2.121.0",
     "fflate": "^0.8.4",
-    "pdfjs-dist": "^6.5.438"
+    "lucide-react": "^1.96.0",
+    "motion": "^15.0.3",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.6.4",

@@ -7,3 +7,5 @@ node_modules/
 public/client.js
 public/pdf.worker.min.mjs
 public/_headers
+
+public/client.css

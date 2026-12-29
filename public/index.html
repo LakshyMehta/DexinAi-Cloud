@@ -1,14 +1,34 @@
 <!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>DexinAi Cloud</title>
-<link rel=stylesheet href=/style.css>
-<header><strong>◈ DexinAi <small>Cloud</small></strong><nav hidden><button data-page=store>＋ Store it</button><button data-page=library>Fetch it</button><button id=logout>Sign out</button></nav><button id=theme aria-label="Toggle theme">◐</button></header>
-<main><div id=notice role=status hidden></div>
-<section id=login><div class=intro><small>YOUR PRIVATE LIBRARY</small><h1>Keep the things you’ll want to find again.</h1><p>Save a video from your phone. Find it later on your laptop by a phrase you remember.</p></div>
-<form id=auth><h2>Welcome</h2><p>Sign in or create your own library.</p><label>Email<input type=email id=email autocomplete=email required></label><label>Password<input type=password id=password minlength=8 required autocomplete=current-password></label><button class=primary>Sign in</button> <button id=signup>Create account</button><p id=config>Connecting securely…</p></form></section>
-<section id=store hidden><h2>What would you like to save?</h2><form id=save><div><label class=drop>Choose a file<input type=file id=file>Up to 45 MiB</label><label>Or paste a link<input id=url maxlength=4096 type=url placeholder="https://"></label><p>Links are bookmarks. Add captions in Notes or upload the video for analysis.</p></div>
-<div><label>Title<input id=title maxlength=300 placeholder="Optional"></label><label>Tags<input id=tags maxlength=500 placeholder="Design, reading, ideas"></label><label>Notes or transcript<textarea id=notes maxlength=20000 rows=4></textarea></label><label class=opt><input type=checkbox id=opt> Analyze with Cloudflare AI</label><p>Analysis sends notes, extracted text and supported media samples to Cloudflare. Keep this tab open until it finishes.</p><button class=primary>Store it →</button></div></form></section>
-<section id=library hidden><h2>Your library</h2><div class=bar><input id=q maxlength=200 type=search placeholder="Search titles, notes, summaries and transcripts" aria-label=Search><select id=kind aria-label=Type><option>All</option><option>Link</option><option>Document</option><option>Video</option><option>Audio</option><option>Image</option><option>Other</option></select><select id=sort aria-label=Sort><option>Newest first</option><option>Oldest first</option><option>Title A–Z</option></select></div><p id=count></p><div id=cards></div></section>
+<link rel=stylesheet href=/client.css>
+<body data-page=home><div id="scene" aria-hidden="true"><div id="wall"></div></div><header><strong id="brand">DexinAi</strong><nav><button id="homeBtn" data-page=home class=on>Home</button><button id=s data-page=store>Store it</button><button id=f data-page=library>Fetch it</button></nav><button id=account data-page=login>Sign in</button><button id=logout hidden>Sign out</button><button id="theme" aria-label="Toggle dark mode"></button></header>
+<div id=notice role=status hidden></div><div class="layout"><aside><div id="introBadge"></div><div id="hero"></div><p>Save a video, a paper or that link you keep losing. When you need it again, search for a phrase or ask DexinAi a question.</p><button hidden id="switcher"></button><div id="actions"></div></aside>
+<div id="tour"><video id="demo" poster="/frame0.jpg" src="/demo.mp4" controls muted playsinline preload="metadata" aria-label="Demo of saving a document, searching and asking DexinAi"></video></div><main><section id=login hidden><form id=auth>
+<small id=stage>YOUR ACCOUNT</small>
+<h2 id=authHeading>Welcome back</h2>
+<p id=hint>Sign in to open your library.</p>
+<div id=credentials>
+<label for=email>Email address</label><input type=email id=email autocomplete=email required placeholder="you@example.com">
+<label for=password>Password</label><div class=pw><input type=password id=password required autocomplete=current-password><button type=button id=reveal aria-label="Show password" aria-pressed=false>Show</button></div>
+<div id=repeat hidden><label for=confirm>Confirm password</label><input type=password id=confirm autocomplete=new-password disabled required></div>
+</div>
+<div id=codeStep hidden><label for=code>Verification code</label><input id=code autocomplete=one-time-code inputmode=numeric pattern="[0-9]{6,10}" maxlength=10 required disabled></div>
+<button id=submitAuth class=primary>Sign in</button>
+<button id=resend type=button hidden>Resend code</button>
+<p id=config role=status>Connecting securely…</p>
+<div class=switch><span id=promptText>New to DexinAi?</span> <button type=button id=signup>Create account</button></div>
+</form></section>
+<div class="ticket">Personal library <span>DexinAi / 01</span></div>
+<section id=store hidden><h1>What would you like to save?</h1>
+<form id=save><div class="upload"><h3>Source</h3><div class=row><button type=button id=fb>Upload file</button><button type=button id=lb>Save link</button></div>
+<label id=drop tabindex="0"><span id=icon></span>Drop a file here or choose one<small id=filename>One file up to 45 MiB</small><input hidden type=file name=file id=file></label>
+<div id=link hidden><input type=url maxlength=4096 name=url id=url placeholder="https://…" pattern="https?://.+"><p>YouTube links can use public title and channel details. Other links are bookmarks. Paste a transcript or description in Notes for analysis, or upload the video.</p></div>
+</div><div class="fields"><h3>Details</h3><label>Title<input id=title maxlength=300 name=title placeholder="Leave this blank and I’ll suggest a title"></label>
+<label>Tags<input id=tags maxlength=500 name=tags placeholder="Design, learning, ideas"></label>
+<label>Notes or transcript<textarea id=notes maxlength=20000 name=notes placeholder="What do you want to remember?"></textarea></label>
+<label class=consent><input type=checkbox checked id=opt> Analyze with Cloudflare AI</label><small>When enabled, extracted text, notes and supported media samples are sent to Cloudflare. Keep this tab open until analysis finishes.</small><button class="go primary" id=submitBtn>Store it →</button></div></form><small>Your library is private to your cloud account.</small><div id="recent"></div></section>
+<section hidden id=library><h1>Your library</h1><div class="searchPanel"><input type=search id=q maxlength=200 aria-label="Search library" placeholder="Search for a title, tag or phrase you remember…"><div class="tools"><select hidden id=kind><option>All</option><option>Video</option><option>Audio</option><option>Document</option><option>Image</option><option>Link</option><option>Other</option></select><div id=filters class=row></div><select aria-label="Sort library" id="sort"><option>Newest first</option><option>Oldest first</option><option>Title A–Z</option></select></div></div><p id=count></p><div id=cards></div></section>
 <section id=item hidden><button data-page=library>← Library</button> <button id=remove>Delete</button><h2 id=heading></h2><div id=preview></div><a id=original target=_blank rel="noopener noreferrer"></a>
 <details><summary>Edit title, tags and notes</summary><form id=edit><label>Title<input id=rename required maxlength=300></label><label>Tags<input id=retag maxlength=500></label><label>Notes<textarea id=renote maxlength=20000></textarea></label><button>Save changes</button></form></details>
-<article><small>✦ DEXINAI</small><h3>Summary</h3><pre id=summary></pre><button id=analyze>Analyze with Cloudflare AI</button><details><summary>Extracted text and observations</summary><pre id=body></pre></details>
-<form id=ask><label>Ask Cloudflare AI about this item<input id=question maxlength=500 required placeholder="What are the main ideas?"></label><button class=primary>Ask DexinAi</button><pre id=answer></pre></form></article></section>
-</main><script type=module src=/client.js></script></html>
+<article><small>✦ DexinAi summary</small><div id=progress hidden role=status><div class=track></div>Preparing your analysis… You can return through Fetch it. Keep this tab open.</div><pre id=summary></pre><button id=analyze>Analyze with Cloudflare AI</button><details><summary>Extracted text and observations</summary><pre id=body></pre></details>
+<form id=ask><div class=row><button type=button id=brief>Summarize</button><button type=button id=points>Key takeaways</button></div><label>Ask Cloudflare AI about this item<input id=question maxlength=500 required placeholder="What are the main ideas?"></label><button class="primary go">Ask DexinAi</button><pre id=answer></pre></form></article></section>
+</main></div><section id=guide></section><script type=module src=/client.js></script></html>

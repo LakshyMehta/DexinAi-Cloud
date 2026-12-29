@@ -1,0 +1,24 @@
+#auth h2{margin:8px 0 0}#auth #hint{margin:8px 0 24px}#auth #submitAuth{width:100%;padding:15px}#auth .pw{position:relative}#auth .pw input{padding-right:82px}#auth #reveal{position:absolute;right:6px;top:6px;padding:9px 12px;background:transparent;border:none;color:var(--blue)}#auth .switch{border-top:1px solid var(--edge);padding-top:14px;text-align:center;font-size:14px}#signup,#resend{background:none;color:var(--blue);border:none;padding:10px}#auth #config:empty{display:none}#auth #code{font:600 24px monospace;letter-spacing:.17em;text-align:center}#resend{margin:8px auto;display:block}#auth button:focus-visible{outline:3px solid var(--blue)}#auth #resend[hidden]{display:none}
+[hidden]{display:none!important}
+:root{--blue:#4053ca;--edge:#8884}
+[data-theme=dark]{--blue:#aabfff}
+#notice{position:sticky;top:10px;margin:0 auto 12px;width:min(90%,900px);background:#edf2ff;color:#203679;border:1px solid #8199fa66;padding:15px 22px;border-radius:15px;z-index:10;box-shadow:0 8px 36px #1417491c}
+[data-theme=dark] #notice{background:#242c46;color:#eef2ff}
+#notice button{margin-left:12px}
+[data-page=login] .layout{width:min(92%,520px)!important;margin:4vh auto!important}
+#auth{background:none;border:none;padding:0;margin:0}
+#auth .pw input{padding-right:90px}#auth #reveal{top:10px}
+#submitAuth{background:#1d1e24;color:white}
+#remove{float:right;color:#dc4848}
+.consent{display:flex;gap:10px;align-items:center}
+#opt{width:18px;height:18px;margin:0}
+#submitBtn{margin-top:15px}
+#item article small{font-size:20px;font-weight:600;color:var(--blue)}
+#item #summary{max-height:none;line-height:1.7}
+#item #ask{padding:0;background:none;border:none}
+#ask .row{margin-bottom:18px}
+#preview>*{margin-bottom:16px}
+#demo{background:#ddd}
+#account,#logout{padding-inline:14px}
+@media(max-width:700px){header{flex-wrap:wrap;gap:6px}nav{order:4;width:100%;justify-content:center;margin-top:8px}nav button{flex:1}#brand{margin-right:auto}#auth h2{font-size:28px}}
+@media(max-width:700px){header nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px}header nav button{white-space:nowrap;width:100%;transition:background .2s,color .2s}#theme{margin-left:0}#account,#logout{margin-left:auto}}

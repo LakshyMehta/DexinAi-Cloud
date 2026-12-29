@@ -1,5 +1,5 @@
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' PROJECT_ORIGIN; img-src 'self' blob: data: PROJECT_ORIGIN; media-src 'self' blob: PROJECT_ORIGIN; worker-src 'self' blob:; frame-ancestors 'none'; form-action 'self'; base-uri 'none'; object-src 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self' data:; connect-src 'self' PROJECT_ORIGIN; img-src 'self' blob: data: PROJECT_ORIGIN; media-src 'self' blob: PROJECT_ORIGIN; worker-src 'self' blob:; frame-ancestors 'none'; form-action 'self'; base-uri 'none'; object-src 'none'
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: no-referrer
