@@ -1,0 +1,23 @@
+name = "dexinai-cloud"
+main = "worker.js"
+compatibility_date = "2026-01-15"
+workers_dev = true
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+[ai]
+binding = "AI"
+[vars]
+SUPABASE_URL = "https://wtivokjdnotynvvqdaue.supabase.co"
+SUPABASE_PUBLISHABLE_KEY = "sb_publishable_dHMFXT-4e0Kb86nhwSmiuA_Pl2rr27A"
+
+[[ratelimits]]
+name = "IP_LIMIT"
+namespace_id = "950201"
+simple = { limit = 60, period = 60 }
+
+[[ratelimits]]
+name = "USER_LIMIT"
+namespace_id = "950202"
+simple = { limit = 15, period = 60 }
