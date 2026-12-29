@@ -69,10 +69,8 @@ document.addEventListener('paste',e=>{
  }
 })
 function resetSave(){
- $('save').reset();$('file').onchange();source(false);$('opt').checked=localStorage.cloudAnalysis!=='off'
+ $('save').reset();$('file').onchange();source(false)
 }
-$('opt').checked=localStorage.cloudAnalysis!=='off'
-$('opt').onchange=()=>localStorage.cloudAnalysis=$('opt').checked?'on':'off'
 async function recent(){
  $('recent').replaceChildren()
  try{
@@ -254,7 +252,7 @@ function kind(f){
  return 'Other'
 }
 action('save',async()=>{
- const file=$('file').disabled?null:$('file').files[0],url=$('url').disabled?'':val('url'),auto=$('opt').checked
+ const file=$('file').disabled?null:$('file').files[0],url=$('url').disabled?'':val('url')
  if(Boolean(file)===Boolean(url))throw Error('Choose one file or paste one link.')
  if(file&&(!file.size||file.size>45*1024**2))throw Error('Choose a nonempty file up to 45 MiB.')
  let link=null
@@ -273,10 +271,8 @@ action('save',async()=>{
  if(match)return duplicate(match)
  const r={id:crypto.randomUUID(),fingerprint,filename:file?.name||null,link,kind:file?kind(file):'Link',title:(val('title')||file?.name||link).slice(0,300),tags:val('tags'),notes:val('notes'),body:''}
  const generate=!val('title')
- let warning=''
  if(file){
   notify('Saving your file…')
-  try{r.body=await extract(file)}catch{warning='Text extraction failed. Try adding notes.'}
   await checked(bucket.upload(path(r),file,{contentType:'application/octet-stream'}))
  }
  const {error}=await table().insert(r)
@@ -288,8 +284,8 @@ action('save',async()=>{
  }
  resetSave()
  const opening=show(r.id).catch(fail)
- if(auto){await analyze(r,file,generate);await opening}
- else {await opening;notify('Saved to your library. '+warning)}
+ await analyze(r,file,generate)
+ await opening
 },'submit')
 async function show(id){
  page('item')
@@ -385,6 +381,20 @@ async function analyze(r,file,generate=false){
     if(selected?.id===r.id){selected.body=result;put('body',result)}
    }
   }
+  else if(r.filename&&!r.body.trim()){
+   let body=''
+   try{
+    const source=file||await checked(bucket.download(path(r)))
+    body=await extract(file||new File([source],r.filename),ai)
+   }catch(e){
+    if(!r.notes.trim())throw Error('File saved. Analysis failed. '+e.message)
+   }
+   if(body.trim()){
+    await checked(table().update({body}).eq('id',r.id))
+    r.body=body
+    if(selected?.id===r.id){selected.body=body;put('body',body)}
+   }
+  }
   if(r.link&&!r.body){
    const u=new URL(r.link)
    const host=u.hostname.replace(/^(www|m)\./,'')
@@ -397,7 +407,7 @@ async function analyze(r,file,generate=false){
    }
   }
   const text=evidence(r)
-  if(!text)throw Error(r.link?'Bookmark saved. Add notes or captions, then select Analyze again.':'No readable content yet. Add notes or a transcript, then select Analyze again.')
+  if(!text)throw Error(r.link?'Link saved. DexinAi could not read the linked content. Upload the original file or add notes and retry.':'File saved. No text or usable media was extracted. Try a PDF, DOCX or TXT export, or add notes and retry.')
   notify('Saved. Preparing a summary…')
   const [first,...lines]=(await ai('summary',{text})).split('\n')
   const patch={summary:(r.link&&r.body?'Based on page details and available notes, not video playback.\n\n':'')+(lines.join('\n').trim()||first)}

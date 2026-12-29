@@ -1,6 +1,6 @@
 # DexinAi Cloud
 
-This is an independent cloud app. Your local DexinAi library and models are never imported. The app uses Supabase for email sign-in, Postgres and private file storage. Cloudflare Workers serves the site and handles optional Workers AI calls.
+This is an independent cloud app. Your local DexinAi library and models are never imported. The app uses Supabase for email sign-in, Postgres and private file storage. Cloudflare Workers serves the site and handles Workers AI calls.
 
 ## 1. Prepare the free accounts
 
@@ -57,7 +57,7 @@ All users share your project quotas. [Supabase Free](https://supabase.com/pricin
 
 Uploads are limited to 45 MiB each. Text, Markdown, CSV, JSON, DOCX and text PDFs support extraction (first 100 PDF pages, up to 200,000 characters). Other files can be stored with notes. Links are bookmarks. Paste captions in notes for links. Search scans extracted text, titles, tags, notes and summaries. AI samples long items. Media processing uses browser codecs, three video frames and up to the first three minutes of decodable audio. Some formats may yield only visuals or speech. Check results against originals.
 
-AI analysis is optional. Analysis and questions send the relevant content to Cloudflare. Do not submit confidential data without permission. Keep the tab open during analysis and retry if interrupted. AI may be unavailable when quotas run out. Stored data is still accessible subject to hosting quotas. This app downloads files through the authenticated Storage API. Media previews download the whole file, which consumes storage bandwidth. Deleting an item is permanent. Keep independent backups.
+AI analysis starts automatically after saving. For PDFs without extractable text, up to the first three pages are sent as images. Analysis and questions send the relevant content to Cloudflare. Do not submit confidential data without permission. Keep the tab open during analysis and retry if interrupted. AI may be unavailable when quotas run out. Stored data is still accessible subject to hosting quotas. This app downloads files through the authenticated Storage API. Media previews download the whole file, which consumes storage bandwidth. Deleting an item is permanent. Keep independent backups.
 
 
 ## Security checklist before launch

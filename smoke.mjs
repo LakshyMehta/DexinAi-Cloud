@@ -50,7 +50,7 @@ try{
  await p.waitForSelector('text=Changes saved',{timeout:2500})
  await p.click('#s')
  await p.setInputFiles('#file',{name:'notes.txt',mimeType:'text/plain',buffer:Buffer.from('meeting notes')})
- await p.waitForSelector('#opt:checked');await p.click('#submitBtn')
+ assert.equal(await p.locator('#opt').count(),0);await p.click('#submitBtn')
  await p.waitForSelector('text=Summary ready.')
  assert.equal(rows.length,2);assert.equal(rows[1].body,'meeting notes')
  await p.fill('#question','when?');await p.click('#ask .primary');await p.waitForSelector('#answer:has-text("Test summary")')

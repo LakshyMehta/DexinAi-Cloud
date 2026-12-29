@@ -1,6 +1,6 @@
 import {unzipSync,strFromU8} from 'fflate'
-export async function extract(f){
- if(/\.(txt|csv|json|md|log)$/i.test(f.name))return f.slice(0,200000).text()
+export async function extract(f,ai){
+ if(/\.(txt|csv|json|md|log|vtt|srt|tsv|markdown|xml|yaml|yml)$/i.test(f.name))return f.slice(0,200000).text()
  if(/\.docx$/i.test(f.name)){
   if(f.size>16*1024**2)throw Error('Document too large for extraction.')
   let seen=false
@@ -23,7 +23,19 @@ export async function extract(f){
   try{for(let i=1;i<=Math.min(100,doc.numPages)&&out.length<200000;i++){
    const page=await doc.getPage(i)
    out+=(await page.getTextContent()).items.map(x=>x.str).join(' ')+'\n'
-  }}finally{await doc.destroy()}
+  }
+  if(!out.trim()&&ai){
+   out='Scanned PDF. Sampled pages from '+doc.numPages+' total.\n'
+   for(let i=1;i<=Math.min(3,doc.numPages);i++){
+    const page=await doc.getPage(i),size=page.getViewport({scale:1})
+    const viewport=page.getViewport({scale:960/Math.max(size.width,size.height)})
+    const canvas=document.createElement('canvas')
+    canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height)
+    await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise
+    out+='Page '+i+': '+await ai('frame',{image:canvas.toDataURL('image/jpeg',.72)})+'\n'
+   }
+  }
+  }finally{await doc.destroy()}
   return out.slice(0,200000)
  }
  return ''
